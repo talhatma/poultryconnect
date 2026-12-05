@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PoultryConnect Uganda</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        <span>🐔</span>
+        Poultry<span>Connect</span>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#marketplace">Marketplace</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <div class="nav-actions">
+        <button class="cart-btn" onclick="openCart()">
+            🛒 Cart
+            <span id="cartCount">0</span>
+        </button>
+
+        <button class="login-btn" onclick="openLogin()">
+            Login
+        </button>
+    </div>
+
+</header>
+
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <p class="hero-small">UGANDA'S DIGITAL POULTRY MARKETPLACE</p>
+
+        <h1>
+            Connecting Uganda's
+            <span>Poultry Value Chain</span>
+        </h1>
+
+        <p>
+            Buy and sell poultry products, access veterinary services,
+            manage your farm and connect with trusted suppliers,
+            buyers and service providers.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#marketplace" class="primary-btn">
+                Explore Marketplace
+            </a>
+
+            <button class="secondary-btn" onclick="openRegister()">
+                Join PoultryConnect
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-image">
+
+        <div class="chicken-card">
+            🐔
+            <h2>Grow Your Poultry Business</h2>
+            <p>
+                Better markets. Better services.
+                Better opportunities.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STATISTICS ================= -->
+
+<section class="stats">
+
+    <div>
+        <strong>1,000+</strong>
+        <p>Farmers</p>
+    </div>
+
+    <div>
+        <strong>500+</strong>
+        <p>Products</p>
+    </div>
+
+    <div>
+        <strong>50+</strong>
+        <p>Suppliers</p>
+    </div>
+
+    <div>
+        <strong>20+</strong>
+        <p>Districts</p>
+    </div>
+
+</section>
+
+
+<!-- ================= MARKETPLACE ================= -->
+
+<section class="marketplace" id="marketplace">
+
+    <div class="section-heading">
+
+        <p>POULTRY MARKETPLACE</p>
+
+        <h2>Buy & Sell Poultry Products</h2>
+
+        <span>
+            Find birds, eggs, chicks, feeds and other poultry products
+            from suppliers across Uganda.
+        </span>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <div class="search-container">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search birds, eggs, chicks, feeds..."
+            onkeyup="searchProducts()"
+        >
+
+        <button onclick="searchProducts()">
+            🔍 Search
+        </button>
+
+    </div>
+
+
+    <!-- CATEGORIES -->
+
+    <div class="categories">
+
+        <button
+            class="category active"
+            onclick="filterProducts('all', this)">
+            All
+        </button>
+
+        <button
+            class="category"
+            onclick="filterProducts('birds', this)">
+            🐔 Birds
+        </button>
+
+        <button
+            class="category"
+            onclick="filterProducts('eggs', this)">
+            🥚 Eggs
+        </button>
+
+        <button
+            class="category"
+            onclick="filterProducts('chicks', this)">
+            🐣 Chicks
+        </button>
+
+        <button
+            class="category"
+            onclick="filterProducts('feeds', this)">
+            🌾 Feeds
+        </button>
+
+        <button
+            class="category"
+            onclick="filterProducts('equipment', this)">
+            ⚙️ Equipment
+        </button>
+
+    </div>
+
+
+    <!-- PRODUCTS -->
+
+    <div class="products" id="products">
+
+        <!-- Product 1 -->
+
+        <div class="product-card" data-category="birds">
+
+            <div class="product-image">
+                🐔
+                <span class="badge">Popular</span>
+            </div>
+
+            <div class="product-info">
+
+                <p class="product-category">BIRDS</p>
+
+                <h3>Broiler Chickens</h3>
+
+                <p class="location">📍 Kampala</p>
+
+                <div class="product-bottom">
+
+                    <strong>UGX 15,000</strong>
+
+                    <button onclick="addToCart('Broiler Chickens', 15000)">
+                        Add
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Product 2 -->
+
+        <div class="product-card" data-category="eggs">
+
+            <div class="product-image">
+                🥚
+            </div>
+
+            <div class="product-info">
+
+                <p class="product-category">EGGS</p>
+
+                <h3>Fresh Farm Eggs</h3>
+
+                <p class="location">📍 Wakiso</p>
+
+                <div class="product-bottom">
+
+                    <strong>UGX 12,000</strong>
+
+                    <button onclick="addToCart('Fresh Farm Eggs', 12000)">
+                        Add
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Product 3 -->
+
+        <div class="product-card" data-category="chicks">
+
+            <div class="product-image">
+                🐣
+                <span class="badge">New</span>
+            </div>
+
+            <div class="product-info">
+
+                <p class="product-category">CHICKS</p>
+
+                <h3>Layer Chicks</h3>
+
+                <p class="location">📍 Mukono</p>
+
+                <div class="product-bottom">
+
+                    <strong>UGX 4,500</strong>
+
+                    <button onclick="addToCart('Layer Chicks', 4500)">
+                        Add
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Product 4 -->
+
+        <div class="product-card" data-category="feeds">
+
+            <div class="product-image">
+                🌾
+            </div>
+
+            <div class="product-info">
+
+                <p class="product-category">FEEDS</p>
+
+                <h3>Broiler Starter Feed</h3>
+
+                <p class="location">📍 Kampala</p>
+
+                <div class="product-bottom">
+
+                    <strong>UGX 125,000</strong>
+
+                    <button onclick="addToCart('Broiler Starter Feed', 125000)">
+                        Add
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Product 5 -->
+
+        <div class="product-card" data-category="birds">
+
+            <div class="product-image">
+                🐓
+            </div>
+
+            <div class="product-info">
+
+                <p class="product-category">BIRDS</p>
+
+                <h3>Local Chicken</h3>
+
+                <p class="location">📍 Masaka</p>
+
+                <div class="product-bottom">
+
+                    <strong>UGX 25,000</strong>
+
+                    <button onclick="addToCart('Local Chicken', 25000)">
+                        Add
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Product 6 -->
+
+        <div class="product-card" data-category="equipment">
+
+            <div class="product-image">
+                ⚙️
+            </div>
+
+            <div class="product-info">
+
+                <p class="product-category">EQUIPMENT</p>
+
+                <h3>Automatic Feeder</h3>
+
+                <p class="location">📍 Entebbe</p>
+
+                <div class="product-bottom">
+
+                    <strong>UGX 180,000</strong>
+
+                    <button onclick="addToCart('Automatic Feeder', 180000)">
+                        Add
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SERVICES ================= -->
+
+<section class="services" id="services">
+
+    <div class="section-heading">
+
+        <p>OUR SERVICES</p>
+
+        <h2>Everything Your Poultry Business Needs</h2>
+
+    </div>
+
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <div>🛒</div>
+            <h3>Marketplace</h3>
+            <p>
+                Buy and sell birds, eggs, chicks, feeds and poultry products.
+            </p>
+        </div>
+
+
+        <div class="service-card">
+            <div>🩺</div>
+            <h3>Veterinary Services</h3>
+            <p>
+                Connect with veterinarians and receive professional
+                poultry health advice.
+            </p>
+        </div>
+
+
+        <div class="service-card">
+            <div>💰</div>
+            <h3>Finance</h3>
+            <p>
+                Access financing opportunities and manage your
+                poultry business finances.
+            </p>
+        </div>
+
+
+        <div class="service-card">
+            <div>🚚</div>
+            <h3>Transport</h3>
+            <p>
+                Find reliable transportation for poultry and poultry products.
+            </p>
+        </div>
+
+
+        <div class="service-card">
+            <div>📊</div>
+            <h3>Farm Management</h3>
+            <p>
+                Track production, expenses, sales, mortality and profits.
+            </p>
+        </div>
+
+
+        <div class="service-card">
+            <div>📚</div>
+            <h3>Extension Services</h3>
+            <p>
+                Get useful farming information and poultry management advice.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about" id="about">
+
+    <div class="about-content">
+
+        <p>ABOUT POULTRYCONNECT</p>
+
+        <h2>Building a Stronger Poultry Industry in Uganda</h2>
+
+        <p>
+            PoultryConnect Uganda is a digital platform designed to
+            bring farmers, buyers, suppliers, veterinarians,
+            financial institutions and transport providers together
+            in one ecosystem.
+        </p>
+
+        <p>
+            Our goal is to make it easier for poultry businesses to
+            access markets, services, information and financial
+            opportunities.
+        </p>
+
+        <button class="primary-btn" onclick="openRegister()">
+            Join PoultryConnect
+        </button>
+
+    </div>
+
+
+    <div class="about-box">
+
+        <h3>Our Vision</h3>
+
+        <p>
+            To become Uganda's leading digital poultry ecosystem.
+        </p>
+
+        <div class="vision-items">
+
+            <div>✓ Better Market Access</div>
+            <div>✓ Better Farm Management</div>
+            <div>✓ Better Veterinary Support</div>
+            <div>✓ Better Financial Access</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+
+            <h2>🐔 PoultryConnect</h2>
+
+            <p>
+                Connecting Uganda's poultry value chain.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>Quick Links</h3>
+
+            <a href="#home">Home</a>
+            <a href="#marketplace">Marketplace</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+
+        </div>
+
+
+        <div>
+
+            <h3>Contact</h3>
+
+            <p>📍 Kampala, Uganda</p>
+            <p>📞 +256 XXX XXX XXX</p>
+            <p>✉️ info@poultryconnect.ug</p>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 PoultryConnect Uganda. All Rights Reserved.
+
+    </div>
+
+</footer>
+
+
+<!-- ================= CART MODAL ================= -->
+
+<div class="modal" id="cartModal">
+
+    <div class="modal-content">
+
+        <button class="close" onclick="closeCart()">×</button>
+
+        <h2>Your Cart</h2>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-total">
+
+            <strong>Total:</strong>
+
+            <span id="cartTotal">UGX 0</span>
+
+        </div>
+
+        <button class="checkout-btn" onclick="checkout()">
+            Proceed to Checkout
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= LOGIN MODAL ================= -->
+
+<div class="modal" id="loginModal">
+
+    <div class="modal-content">
+
+        <button class="close" onclick="closeLogin()">×</button>
+
+        <h2>Login</h2>
+
+        <p>Welcome back to PoultryConnect.</p>
+
+        <input type="text" placeholder="Phone number or email">
+
+        <input type="password" placeholder="Password">
+
+        <button class="checkout-btn" onclick="login()">
+            Login
+        </button>
+
+        <p>
+            Don't have an account?
+            <a href="#" onclick="openRegister()">Register</a>
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ================= REGISTER MODAL ================= -->
+
+<div class="modal" id="registerModal">
+
+    <div class="modal-content">
+
+        <button class="close" onclick="closeRegister()">×</button>
+
+        <h2>Create Account</h2>
+
+        <input type="text" placeholder="Full name">
+
+        <input type="tel" placeholder="Phone number">
+
+        <input type="email" placeholder="Email address">
+
+        <select>
+
+            <option>Select your role</option>
+            <option>Farmer</option>
+            <option>Buyer</option>
+            <option>Supplier</option>
+            <option>Veterinarian</option>
+            <option>Transporter</option>
+
+        </select>
+
+        <input type="password" placeholder="Create password">
+
+        <button class="checkout-btn" onclick="register()">
+            Create Account
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
